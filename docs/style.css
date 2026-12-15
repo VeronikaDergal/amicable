@@ -1,0 +1,139 @@
+/* Close to amicable's look: coral, pale pink, lavender-blue, rounded letters and a hand-drawn underline.
+   Their coral (#ec6e70) is too light for text, so words and buttons use a deeper one. */
+:root { --wall:#e5e9f7; --paper:#fff; --blush:#fdeff2; --ink:#23262f; --soft:#555b6b; --line:#e3dfe8; --card:#dba878; --card-dark:#c08c5c; --tape:#ec6e70; --coral:#ec6e70; --head:#d9474e; --blue:#c23a43; --night:#23262f; }
+* { box-sizing:border-box; }
+html { color-scheme:light; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.125rem/1.6 Outfit,system-ui,sans-serif; }
+h1,h2,h3,p,ul,dl,dd,figure { margin:0; }
+h1,h2,h3 { line-height:1.12; letter-spacing:-.01em; text-wrap:balance; }
+h1 { font-size:clamp(2.4rem,4.8vw,4rem); font-weight:700; color:var(--head); }
+.mark { background:url("underline.svg") no-repeat 0 100%/100% .2em; padding-bottom:.1em; }
+h2 { font-size:clamp(1.9rem,3.6vw,2.7rem); font-weight:700; color:var(--head); }
+h3 { font-size:1.2rem; font-weight:700; }
+a { color:var(--blue); text-underline-offset:4px; }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px; border-radius:4px; }
+.wrap { max-width:1080px; margin-inline:auto; padding-inline:24px; }
+.small { font-size:.9rem; color:var(--soft); max-width:62ch; }
+.intro, .lede { font-size:1.15rem; max-width:52ch; }
+.btn { display:inline-flex; align-items:center; min-height:50px; padding:10px 26px; border:0; border-radius:999px; background:var(--blue); color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; justify-content:center; text-align:center; line-height:1.3; text-wrap:balance; }
+.btn:hover { background:#a52d36; }
+.textlink { display:inline-flex; align-items:center; min-height:44px; font-weight:500; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; margin-top:32px; }
+
+.hero-grid { display:grid; grid-template-columns:1fr 330px; gap:64px; align-items:center; padding-block:8px 26px; }
+.hi { display:none; }
+.lede { margin-top:16px; text-wrap:pretty; }
+.hello img, .hello video { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; }
+.hello.has-video video { border-radius:20px; aspect-ratio:auto; max-height:420px; background:var(--night); }
+@keyframes in { from { opacity:0; transform:translateY(8px); } }
+.linkbtn { min-height:44px; padding:0; border:0; background:none; font:inherit; color:var(--blue); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+
+/* one screen at a time */
+.bar { position:absolute; inset:0 0 auto; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1080px; margin:auto; padding:18px 24px; }
+.bar p { font-size:.95rem; line-height:1.4; } .bar span { color:var(--soft); } .bar p span { display:block; }
+#progress:not([hidden]) { display:flex; align-items:center; gap:18px; white-space:nowrap; font-size:.95rem; }
+#back { min-height:44px; padding:0 4px; border:0; background:none; font:inherit; color:var(--blue); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.step { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-block:110px 56px; }
+.step > .wrap { width:100%; }
+.js .step:not(.now) { display:none; }
+.js .step.now > .wrap { animation:in .45s both; }
+[tabindex="-1"]:focus { outline:none; }
+.intro { margin-top:12px; }
+.narrow { max-width:940px; }
+#hello { background:radial-gradient(ellipse 36% 105% at 98% 12%,var(--wall) 99.6%,transparent 100%),linear-gradient(#fff 30%,var(--blush)); overflow:hidden; }
+
+#bring { background:var(--wall); }
+#need { background:var(--blush); }
+.stories { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:24px; }
+.stories article { display:flex; flex-direction:column; background:#fff; border-radius:18px; padding:24px; font-size:1.02rem; line-height:1.5; }
+.ad { font-size:.95rem; line-height:1.4; color:var(--soft); }
+.tag { margin-bottom:4px; font-size:.95rem; font-weight:700; color:var(--ink); }
+.stories article:not(.wide) { display:grid; grid-template-rows:subgrid; grid-row:span 4; gap:0; align-content:start; }
+.stories .proof { margin:18px 0 0; padding-top:16px; border-top:1px solid var(--line); }
+.stories .wide .proof { margin:0 0 4px; padding:0; border:0; }
+.stories h3 { margin:2px 0 10px; font-size:1.55rem; line-height:1.15; color:var(--head); }
+.stories .wide { grid-column:1/-1; display:grid; grid-template-columns:1fr 2fr; gap:18px; align-items:start; }
+.stories .wide h3 { margin-bottom:6px; font-size:1.3rem; }
+#bring .actions { margin-top:22px; }
+.sides { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:36px; }
+.sides section { border-top:4px solid var(--coral); padding-top:20px; }
+.sides h3 { font-size:1.4rem; margin-bottom:12px; }
+.sides p + p { margin-top:14px; }
+.sides ol { margin:0; padding-left:1.2em; display:grid; gap:12px; }
+
+.paper { position:relative; background:#fff; padding:40px 34px 34px; box-shadow:0 10px 30px rgba(35,38,47,.1); }
+.paper::before { content:""; position:absolute; top:-13px; left:calc(50% - 48px); width:96px; height:27px; background:var(--tape); opacity:.85; }
+.paper h2 { font-size:1.9rem; }
+.deal { width:calc(100% + 40px); margin:14px -20px 0; border-collapse:separate; border-spacing:20px 0; table-layout:fixed; }
+.deal .me { width:50%; }
+.deal thead th { padding-bottom:4px; text-align:left; font-size:1.2rem; line-height:1.2; vertical-align:bottom; }
+.deal .group th { padding:20px 0 2px; text-align:center; font-size:1rem; color:var(--head); }
+.deal td { padding:10px 0; border-bottom:1px solid var(--line); font-size:1.02rem; line-height:1.3; vertical-align:bottom; }
+.deal td.blank { border-bottom:2px dashed #e9a9ae; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+#agreement { background:linear-gradient(var(--wall),var(--blush)); }
+.final { display:grid; grid-template-columns:minmax(0,8fr) minmax(0,5fr); gap:52px; align-items:center; }
+.last { font-size:1.35rem; line-height:1.4; } .last + .last { margin-top:14px; }
+.close .actions { margin-top:28px; }
+.links { display:flex; flex-wrap:wrap; gap:0 26px; margin-top:8px; }
+#toast { position:fixed; left:50%; width:max-content; white-space:nowrap; bottom:28px; z-index:5; transform:translate(-50%,12px); max-width:calc(100% - 40px); padding:11px 18px; border-radius:999px; background:var(--night); color:#fff; font-size:.875rem; font-weight:500; box-shadow:0 10px 30px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; }
+#toast.on { opacity:1; transform:translate(-50%,0); }
+
+
+.readmore { display:none; align-items:center; min-height:44px; margin-top:4px; padding:0; border:0; background:none; font:inherit; font-weight:500; color:var(--blue); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.foot { margin-top:28px; font-size:.8rem; color:var(--soft); }
+
+@media (max-width:820px) {
+  .hero-grid { grid-template-columns:1fr 200px; gap:36px; }
+  .step { padding-top:100px; }
+  .bar p span { font-size:.85rem; max-width:23ch; }
+  .stories,.stories .wide,.sides,.final { grid-template-columns:1fr; } .stories .wide { gap:18px; } .stories article:not(.wide) { display:block; } .stories article + article { margin-top:18px; }
+  .stories .wide .proof { padding-top:16px; border-top:1px solid var(--line); } .sides { gap:30px; }
+  .final { gap:34px; } .paper { padding-inline:24px; } .deal { width:calc(100% + 24px); margin-inline:-12px; border-spacing:12px 0; } .deal thead th { font-size:1.05rem; } .deal td { font-size:.95rem; }
+}
+@media (max-width:640px) {
+  /* phone type scale: 34 headline, 26 section, 22 card, 17 text, 15 small */
+  body { font-size:1.0625rem; }
+  h1 { font-size:2.125rem; }
+  h2, .paper h2 { font-size:1.625rem; }
+  .stories h3 { font-size:1.375rem; } .stories .wide h3 { font-size:1.25rem; } .sides h3 { font-size:1.25rem; }
+  .lede { font-size:1.0625rem; } .last { font-size:1.1875rem; }
+  .bar p span { font-size:.875rem; }
+  /* phones: headline, photo, then the text */
+  #hello { justify-content:flex-start; background:linear-gradient(#fff 30%,var(--blush)); }
+  .hero-grid { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+  .hero-grid > div { display:contents; }
+  .hero-grid h1 { order:-2; }
+  .hello { order:-1; position:relative; margin:26px 0 10px; }
+  .hello:not(.has-video) { width:150px; }
+  .hello:not(.has-video)::before { content:""; position:absolute; inset:-10px -52px -10px -24px; border-radius:0 999px 999px 0; background:var(--wall); }
+  .hello img { position:relative; }
+  .hello.has-video { max-width:340px; }
+  .hi { display:inline; }
+}
+@media (max-width:640px) {
+  /* top bar: Back and progress on their own row, then name and role across the full width */
+  .bar { flex-direction:column; align-items:stretch; gap:4px; padding:12px 20px; }
+  #progress:not([hidden]) { order:-1; justify-content:space-between; }
+  .bar p span { max-width:none; }
+  .step { padding-top:calc(var(--bar, 90px) + 20px); }
+  /* stories: quote and headline first, the full story on request */
+  .js .stories article:not(.open) .story { display:none; }
+  .js .readmore { display:inline-flex; }
+  .btn { display:flex; width:100%; max-width:360px; padding-inline:20px; }
+  /* the agreement as an A4 sheet: portrait proportions and document-sized type */
+  .paper { aspect-ratio:210/297; padding:30px 20px 22px; display:flex; flex-direction:column; }
+  .paper::before { width:72px; height:22px; left:calc(50% - 36px); top:-11px; }
+  .paper h2 { font-size:1.25rem; margin-bottom:2px; }
+  .deal { width:calc(100% + 16px); margin:8px -8px 0; border-spacing:8px 0; }
+  .deal .me { width:60%; }
+  .deal thead th { font-size:.875rem; }
+  .deal .group th { padding:12px 0 0; font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; }
+  .deal td { padding:6px 0; font-size:.8125rem; line-height:1.3; }
+  .stories article { grid-template-rows:none; grid-row:auto; display:flex; flex-direction:column; }
+  .stories .ad { margin-bottom:14px; }
+}
+@media (max-width:359px) { .paper { padding-inline:14px; } .deal td { font-size:.75rem; padding:5px 0; } .deal thead th { font-size:.8125rem; } .paper h2 { font-size:1.125rem; } }
+@media print { .bar,.close .btn,.step:not(#agreement) { display:none !important; } #agreement { display:block !important; background:none; padding:0; } .paper { box-shadow:none; } }
+@media (prefers-reduced-motion:reduce) { *,*::before { animation:none !important; transition:none !important; } }
