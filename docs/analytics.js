@@ -1,4 +1,5 @@
 // Counts visits and clicks with Amplitude, using no cookies.
+// ip: '$remote' lets Amplitude look up the visitor's city and country from the request's IP address.
 // The only thing stored is Veronika's own opt-out: ?me=1 once marks this browser as hers, ?me=0 clears it.
 // Leave KEY empty to switch tracking off. KEY is Amplitude's public browser key, never the Secret Key.
 (() => {
@@ -31,7 +32,7 @@
     if (local) console.info('[track]', name, JSON.stringify(all));
     if (!sending) return;
     const body = JSON.stringify({ api_key: KEY, events: [{
-      event_type: name, device_id: visit, session_id: started, time: Date.now(), insert_id: id(), platform: 'Web', event_properties: all,
+      event_type: name, device_id: visit, session_id: started, time: Date.now(), insert_id: id(), platform: 'Web', ip: '$remote', event_properties: all,
     }] });
     try { fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {}); } catch (e) { /* the page carries on */ }
   };
